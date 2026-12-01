@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230284c7'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='15' fill='white'%3ETS%3C/text%3E%3C/svg%3E">
+  <title>ToolSpark — Free Online Calculators, Micro-Tools &amp; AI Directory</title>
+  <meta name="description" content="Fast, 100% free browser-based calculators, unit/JSON/text/image converters, and a curated directory of free AI tools. No signup, no uploads to servers, instant results.">
+  <meta property="og:title" content="ToolSpark — Free Calculators, Web Micro-Tools &amp; AI Directory">
+  <meta property="og:description" content="Instant client-side calculators, JSON/text/unit/image converters, and 24+ free AI tools in one fast hub.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jj9900145-a11y.github.io/toolspark/">
+  <link rel="canonical" href="https://jj9900145-a11y.github.io/toolspark/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ToolSpark",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free client-side calculators, web micro-tools, and curated free AI tools directory."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182032;
+      --border: #253047;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --good: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #dbe3ef;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --good: #059669;
+      --warn: #d97706;
+      --bad: #dc2626;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+    header { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 86%, transparent); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 62px; flex-wrap: wrap; padding: 8px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--text); }
+    .logo { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 0.95rem; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn { border: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: 8px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.15s ease; }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .icon-btn:hover { border-color: var(--accent); }
+
+    .hero { padding: 28px 0 18px; }
+    .hero-card { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--surface)), color-mix(in srgb, var(--accent-2) 14%, var(--surface))); border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: var(--muted); max-width: 640px; font-size: 0.96rem; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill { font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+    .quick-search { width: 100%; max-width: 320px; }
+    .quick-search input { width: 100%; }
+
+    .ad-slot { margin: 16px 0; border: 1px dashed var(--border); background: var(--surface); border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.84rem; color: var(--muted); }
+    .ad-badge { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); font-weight: 700; }
+
+    .section { display: none; padding-bottom: 32px; }
+    .section.active { display: block; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 12px 0 16px; }
+    .section-head h2 { margin: 0; font-size: 1.35rem; }
+    .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+    .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .subtab { border: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: 7px 12px; border-radius: 10px; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .subtab.active { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 15%, var(--surface)); }
+
+    .panel { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea { width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.95rem; font-family: inherit; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { font-family: var(--mono); font-size: 0.86rem; resize: vertical; min-height: 150px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 9px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
+    .btn.sm { padding: 6px 10px; font-size: 0.8rem; }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+    .stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .stat .k { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat .v { font-size: 1.25rem; font-weight: 800; margin-top: 3px; word-break: break-word; }
+    .v.good { color: var(--good); }
+    .v.accent { color: var(--accent); }
+    .v.warn { color: var(--warn); }
+    .v.bad { color: var(--bad); }
+
+    .bar-wrap { margin-top: 14px; }
+    .bar-track { height: 12px; border-radius: 999px; background: var(--surface-2); overflow: hidden; display: flex; border: 1px solid var(--border); }
+    .bar-a { background: var(--accent); height: 100%; }
+    .bar-b { background: var(--good); height: 100%; }
+    .bar-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 5px; }
+
+    .status-msg { margin-top: 10px; font-size: 0.86rem; padding: 8px 12px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
+    .status-msg.ok { border-color: color-mix(in srgb, var(--good) 50%, var(--border)); color: var(--good); }
+    .status-msg.err { border-color: color-mix(in srgb, var(--bad) 50%, var(--border)); color: var(--bad); }
+
+    .dropzone { border: 2px dashed var(--border); border-radius: 12px; padding: 20px; text-align: center; background: var(--surface-2); cursor: pointer; transition: 0.15s ease; }
+    .dropzone.drag { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface-2)); }
+    .img-preview { max-width: 100%; max-height: 240px; border-radius: 10px; border: 1px solid var(--border); margin-top: 10px; display: none; }
+
+    .swatch-box { height: 84px; border-radius: 12px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-around; font-weight: 700; margin-top: 12px; }
+
+    .dir-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .dir-controls input { flex: 1 1 240px; }
+    .dir-controls select { flex: 0 1 190px; }
+    .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
+    .dir-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .dir-card h3 { margin: 0; font-size: 1.02rem; }
+    .dir-card p { margin: 6px 0 0; font-size: 0.86rem; color: var(--muted); }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
+    .badge.free { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, var(--border)); }
+    .badge.tier { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.82rem; }
+
+    .affiliate-bar { margin: 20px 0 8px; background: linear-gradient(135deg, color-mix(in srgb, var(--good) 12%, var(--surface)), var(--surface)); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    footer { border-top: 1px solid var(--border); padding: 20px 0 32px; color: var(--muted); font-size: 0.84rem; }
+    .foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 780px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .nav { gap: 8px; }
+      .hero-card { padding: 16px; }
+      .panel { padding: 15px; }
+    }
+  
+    /* qa: hide empty ad slots */
+    .ad-slot, .affiliate-bar, [data-ad-slot], [data-affiliate-slot] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#calculators" id="brandLink">
+        <span class="logo">TS</span>
+        <span>ToolSpark</span>
+      </a>
+      <nav class="tabs" aria-label="Primary sections">
+        <button class="tab-btn active" data-section="calculators">Calculators</button>
+        <button class="tab-btn" data-section="tools">Micro-Tools</button>
+        <button class="tab-btn" data-section="ai-directory">Free AI Directory</button>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Light mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <h1>Free Calculators, Web Micro-Tools &amp; AI Directory</h1>
+          <p>Everything runs 100% in your browser. Zero logins, zero file uploads to remote servers, instant results on mobile and desktop.</p>
+          <div class="pill-row">
+            <span class="pill">6 Financial &amp; Math Calculators</span>
+            <span class="pill">6 Client-Side Converters</span>
+            <span class="pill" id="aiCountPill">24 Free AI Tools</span>
+          </div>
+        </div>
+        <div class="quick-search">
+          <label for="globalJump">Jump to any tool</label>
+          <select id="globalJump">
+            <option value="">Select a calculator or tool…</option>
+            <optgroup label="Calculators">
+              <option value="calculators:compound">Compound Interest Calculator</option>
+              <option value="calculators:loan">Loan &amp; Mortgage Calculator</option>
+              <option value="calculators:percent">Percentage &amp; Margin Calculator</option>
+              <option value="calculators:salary">Hourly / Salary Rate Converter</option>
+              <option value="calculators:tip">Tip &amp; Bill Split Calculator</option>
+              <option value="calculators:roi">ROI &amp; Break-Even Calculator</option>
+            </optgroup>
+            <optgroup label="Web Micro-Tools">
+              <option value="tools:unit">Unit Converter</option>
+              <option value="tools:json">JSON Formatter &amp; Validator</option>
+              <option value="tools:text">Text Transformer &amp; Counter</option>
+              <option value="tools:image">Image Converter &amp; Compressor</option>
+              <option value="tools:password">Password &amp; UUID Generator</option>
+              <option value="tools:color">Color &amp; Contrast Checker</option>
+            </optgroup>
+            <optgroup label="AI Directory">
+              <option value="ai-directory:all">Browse Free AI Tools Directory</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div class="ad-slot" data-ad-slot="top-banner" id="adTop">
+        <div><span class="ad-badge">Ad Slot · Top Banner</span> <span id="adTopText">Responsive leaderboard placeholder (728×90 desktop / 320×100 mobile). Configure in MONETIZATION_CONFIG.</span></div>
+        <span style="font-size:0.78rem;">No external ad script loaded</span>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 1: CALCULATORS (#33) ===================== -->
+    <section class="section active" id="sec-calculators">
+      <div class="section-head">
+        <div>
+          <h2>Free Online Calculators</h2>
+          <p>Instant financial, business, and everyday calculations with clear breakdowns.</p>
+        </div>
+      </div>
+
+      <div class="subtabs" data-group="calc">
+        <button class="subtab active" data-panel="calc-compound">Compound Interest</button>
+        <button class="subtab" data-panel="calc-loan">Loan / Mortgage</button>
+        <button class="subtab" data-panel="calc-percent">Percentage &amp; Margin</button>
+        <button class="subtab" data-panel="calc-salary">Hourly ↔ Salary</button>
+        <button class="subtab" data-panel="calc-tip">Tip &amp; Split</button>
+        <button class="subtab" data-panel="calc-roi">ROI &amp; Break-Even</button>
+      </div>
+
+      <!-- Compound Interest -->
+      <div class="panel active" id="calc-compound">
+        <div class="form-grid">
+          <div><label for="ciPrincipal">Initial Deposit ($)</label><input id="ciPrincipal" type="number" min="0" step="100" value="5000"></div>
+          <div><label for="ciMonthly">Monthly Contribution ($)</label><input id="ciMonthly" type="number" min="0" step="25" value="250"></div>
+          <div><label for="ciRate">Annual Interest Rate (%)</label><input id="ciRate" type="number" min="0" max="100" step="0.1" value="8"></div>
+          <div><label for="ciYears">Years to Grow</label><input id="ciYears" type="number" min="1" max="80" step="1" value="15"></div>
+          <div>
+            <label for="ciFreq">Compounding</label>
+            <select id="ciFreq">
+              <option value="12" selected>Monthly</option>
+              <option value="4">Quarterly</option>
+              <option value="1">Annually</option>
+              <option value="365">Daily</option>
+            </select>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="k">Future Value</div><div class="v accent" id="ciFuture">$0</div></div>
+          <div class="stat"><div class="k">Total Contributed</div><div class="v" id="ciContrib">$0</div></div>
+          <div class="stat"><div class="k">Total Interest Earned</div><div class="v good" id="ciInterest">$0</div></div>
+          <div class="stat"><div class="k">Growth Multiple</div><div class="v" id="ciMult">0x</div></div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-track"><div class="bar-a" id="ciBarA" style="width:50%"></div><div class="bar-b" id="ciBarB" style="width:50%"></div></div>
+          <div class="bar-legend">
+            <span><span class="dot" style="background:var(--accent)"></span>Contributions</span>
+            <span><span class="dot" style="background:var(--good)"></span>Compound Interest</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loan / Mortgage -->
+      <div class="panel" id="calc-loan">
+        <div class="form-grid">
+          <div><label for="lnAmount">Loan Amount ($)</label><input id="lnAmount" type="number" min="0" step="1000" value="250000"></div>
+          <div><label for="lnRate">Interest Rate (APR %)</label><input id="lnRate" type="number" min="0" max="50" step="0.05" value="6.5"></div>
+          <div><label for="lnYears">Loan Term (Years)</label><input id="lnYears" type="number" min="1" max="50" step="1" value="30"></div>
+          <div><label for="lnExtra">Extra Monthly Payment ($)</label><input id="lnExtra" type="number" min="0" step="25" value="0"></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="k">Monthly Payment</div><div class="v accent" id="lnMonthly">$0</div></div>
+          <div class="stat"><div class="k">Total Interest</div><div class="v warn" id="lnInterest">$0</div></div>
+          <div class="stat"><div class="k">Total Cost</div><div class="v" id="lnTotal">$0</div></div>
+          <div class="stat"><div class="k">Payoff Time</div><div class="v good" id="lnPayoff">0 yr</div></div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-track"><div class="bar-a" id="lnBarA" style="width:50%"></div><div class="bar-b" id="lnBarB" style="width:50%;background:var(--warn)"></div></div>
+          <div class="bar-legend">
+            <span><span class="dot" style="background:var(--accent)"></span>Principal</span>
+            <span><span class="dot" style="background:var(--warn)"></span>Interest</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Percentage & Margin -->
+      <div class="panel" id="calc-percent">
+        <div class="grid-3">
+          <div class="stat">
+            <div class="k" style="margin-bottom:8px;">What is X% of Y?</div>
+            <label for="pctX">Percent (%)</label><input id="pctX" type="number" value="15">
+            <label for="pctY" style="margin-top:8px;">Of Value</label><input id="pctY" type="number" value="240">
+            <div class="v accent" id="pctRes1" style="margin-top:10px;">36</div>
+          </div>
+          <div class="stat">
+            <div class="k" style="margin-bottom:8px;">Percentage Change</div>
+            <label for="pctFrom">From</label><input id="pctFrom" type="number" value="80">
+            <label for="pctTo" style="margin-top:8px;">To</label><input id="pctTo" type="number" value="100">
+            <div class="v good" id="pctRes2" style="margin-top:10px;">+25.00%</div>
+          </div>
+          <div class="stat">
+            <div class="k" style="margin-bottom:8px;">Profit Margin &amp; Markup</div>
+            <label for="pmCost">Cost ($)</label><input id="pmCost" type="number" value="40">
+            <label for="pmPrice" style="margin-top:8px;">Selling Price ($)</label><input id="pmPrice" type="number" value="65">
+            <div class="v accent" id="pctRes3" style="margin-top:10px;">38.46% margin</div>
+            <div style="font-size:0.8rem;color:var(--muted);" id="pctRes3Sub">62.50% markup · $25.00 profit</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hourly / Salary -->
+      <div class="panel" id="calc-salary">
+        <div class="form-grid">
+          <div>
+            <label for="salMode">Input Type</label>
+            <select id="salMode">
+              <option value="hourly" selected>Hourly Rate ($/hr)</option>
+              <option value="annual">Annual Salary ($/yr)</option>
+            </select>
+          </div>
+          <div><label for="salAmount">Amount ($)</label><input id="salAmount" type="number" min="0" step="1" value="45"></div>
+          <div><label for="salHours">Hours / Week</label><input id="salHours" type="number" min="1" max="100" value="40"></div>
+          <div><label for="salWeeks">Weeks / Year</label><input id="salWeeks" type="number" min="1" max="52" value="50"></div>
+          <div><label for="salTax">Est. Tax / Reserve (%)</label><input id="salTax" type="number" min="0" max="70" value="25"></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="k">Hourly</div><div class="v accent" id="salHr">$0</div></div>
+          <div class="stat"><div class="k">Monthly (Gross)</div><div class="v" id="salMo">$0</div></div>
+          <div class="stat"><div class="k">Annual (Gross)</div><div class="v" id="salYr">$0</div></div>
+          <div class="stat"><div class="k">Est. Take-Home / Yr</div><div class="v good" id="salNet">$0</div></div>
+        </div>
+      </div>
+
+      <!-- Tip & Split -->
+      <div class="panel" id="calc-tip">
+        <div class="form-grid">
+          <div><label for="tipBill">Bill Subtotal ($)</label><input id="tipBill" type="number" min="0" step="0.5" value="86"></div>
+          <div><label for="tipPct">Tip (%)</label><input id="tipPct" type="number" min="0" max="100" step="1" value="20"></div>
+          <div><label for="tipPeople">People</label><input id="tipPeople" type="number" min="1" max="50" step="1" value="3"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn sm" type="button" data-tip="15">15%</button>
+          <button class="btn sm" type="button" data-tip="18">18%</button>
+          <button class="btn sm" type="button" data-tip="20">20%</button>
+          <button class="btn sm" type="button" data-tip="25">25%</button>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="k">Tip Amount</div><div class="v" id="tipAmt">$0</div></div>
+          <div class="stat"><div class="k">Total Bill</div><div class="v accent" id="tipTot">$0</div></div>
+          <div class="stat"><div class="k">Per Person</div><div class="v good" id="tipPer">$0</div></div>
+        </div>
+      </div>
+
+      <!-- ROI & Break-Even -->
+      <div class="panel" id="calc-roi">
+        <div class="grid-2">
+          <div>
+            <h3 style="margin:0 0 10px;font-size:1rem;">Return on Investment (ROI)</h3>
+            <div class="form-grid">
+              <div><label for="roiCost">Amount Invested ($)</label><input id="roiCost" type="number" min="0" value="1200"></div>
+              <div><label for="roiReturn">Final Value / Return ($)</label><input id="roiReturn" type="number" min="0" value="1850"></div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><div class="k">Net Profit</div><div class="v good" id="roiProfit">$0</div></div>
+              <div class="stat"><div class="k">ROI</div><div class="v accent" id="roiPct">0%</div></div>
+            </div>
+          </div>
+          <div>
+            <h3 style="margin:0 0 10px;font-size:1rem;">Break-Even Units</h3>
+            <div class="form-grid">
+              <div><label for="beFixed">Fixed Costs ($)</label><input id="beFixed" type="number" min="0" value="2000"></div>
+              <div><label for="bePrice">Unit Price ($)</label><input id="bePrice" type="number" min="0" value="49"></div>
+              <div><label for="beVar">Variable Cost / Unit ($)</label><input id="beVar" type="number" min="0" value="9"></div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><div class="k">Break-Even Units</div><div class="v accent" id="beUnits">0</div></div>
+              <div class="stat"><div class="k">Break-Even Revenue</div><div class="v" id="beRev">$0</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 2: WEB MICRO-TOOLS (#99) ===================== -->
+    <section class="section" id="sec-tools">
+      <div class="section-head">
+        <div>
+          <h2>Free Web Micro-Tools</h2>
+          <p>Client-side converters and developer utilities. Your data never leaves your device.</p>
+        </div>
+      </div>
+
+      <div class="subtabs" data-group="tool">
+        <button class="subtab active" data-panel="tool-unit">Unit Converter</button>
+        <button class="subtab" data-panel="tool-json">JSON Formatter</button>
+        <button class="subtab" data-panel="tool-text">Text &amp; Encode</button>
+        <button class="subtab" data-panel="tool-image">Image Converter</button>
+        <button class="subtab" data-panel="tool-password">Password &amp; UUID</button>
+        <button class="subtab" data-panel="tool-color">Color &amp; Contrast</button>
+      </div>
+
+      <!-- Unit Converter -->
+      <div class="panel active" id="tool-unit">
+        <div class="form-grid">
+          <div>
+            <label for="uCat">Category</label>
+            <select id="uCat">
+              <option value="length">Length</option>
+              <option value="weight">Weight / Mass</option>
+              <option value="temp">Temperature</option>
+              <option value="data">Data Storage</option>
+              <option value="speed">Speed</option>
+              <option value="time">Time</option>
+            </select>
+          </div>
+          <div><label for="uVal">Value</label><input id="uVal" type="number" step="any" value="10"></div>
+          <div><label for="uFrom">From</label><select id="uFrom"></select></div>
+          <div><label for="uTo">To</label><select id="uTo"></select></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="uSwap" type="button">Swap Units</button>
+          <button class="btn" id="uCopy" type="button">Copy Result</button>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="k">Converted Result</div><div class="v accent" id="uOut">—</div></div>
+          <div class="stat"><div class="k">Formula</div><div class="v" style="font-size:0.95rem;font-weight:600;" id="uFormula">—</div></div>
+        </div>
+      </div>
+
+      <!-- JSON Formatter -->
+      <div class="panel" id="tool-json">
+        <label for="jsonIn">Paste JSON</label>
+        <textarea id="jsonIn" spellcheck="false">{"tool":"ToolSpark","free":true,"slices":["calculators","micro-tools","ai-directory"],"cost":0}</textarea>
+        <div class="btn-row">
+          <button class="btn primary" id="jsonFmt2" type="button">Format (2 spaces)</button>
+          <button class="btn" id="jsonFmt4" type="button">Format (4 spaces)</button>
+          <button class="btn" id="jsonMin" type="button">Minify</button>
+          <button class="btn" id="jsonSort" type="button">Sort Keys</button>
+          <button class="btn" id="jsonCopy" type="button">Copy</button>
+          <button class="btn" id="jsonClear" type="button">Clear</button>
+        </div>
+        <div class="status-msg ok" id="jsonStatus">Valid JSON · 93 bytes</div>
+      </div>
+
+      <!-- Text Transformer & Counter -->
+      <div class="panel" id="tool-text">
+        <label for="txtIn">Input Text</label>
+        <textarea id="txtIn" placeholder="Paste or type text here...">ToolSpark makes everyday web utilities fast and free.
+ToolSpark makes everyday web utilities fast and free.
+Clean text, convert case, or encode Base64 in one click.</textarea>
+        <div class="stat-grid">
+          <div class="stat"><div class="k">Words</div><div class="v accent" id="txtWords">0</div></div>
+          <div class="stat"><div class="k">Characters</div><div class="v" id="txtChars">0</div></div>
+          <div class="stat"><div class="k">Lines</div><div class="v" id="txtLines">0</div></div>
+          <div class="stat"><div class="k">Read Time</div><div class="v good" id="txtRead">0s</div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn sm" data-txt="upper" type="button">UPPERCASE</button>
+          <button class="btn sm" data-txt="lower" type="button">lowercase</button>
+          <button class="btn sm" data-txt="title" type="button">Title Case</button>
+          <button class="btn sm" data-txt="camel" type="button">camelCase</button>
+          <button class="btn sm" data-txt="snake" type="button">snake_case</button>
+          <button class="btn sm" data-txt="kebab" type="button">kebab-case</button>
+          <button class="btn sm" data-txt="dedupe" type="button">Remove Duplicate Lines</button>
+          <button class="btn sm" data-txt="trim" type="button">Trim Spaces</button>
+          <button class="btn sm" data-txt="b64enc" type="button">Base64 Encode</button>
+          <button class="btn sm" data-txt="b64dec" type="button">Base64 Decode</button>
+          <button class="btn sm" data-txt="urlenc" type="button">URL Encode</button>
+          <button class="btn sm" data-txt="urldec" type="button">URL Decode</button>
+          <button class="btn sm primary" id="txtCopy" type="button">Copy Text</button>
+        </div>
+        <div class="status-msg" id="txtStatus">Ready.</div>
+      </div>
+
+      <!-- Image Converter & Compressor -->
+      <div class="panel" id="tool-image">
+        <div class="dropzone" id="imgDrop">
+          <input id="imgFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" style="display:none;">
+          <div style="font-weight:700;">Drop an image here or click to choose a file</div>
+          <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">Converted locally via HTML5 Canvas. Nothing is uploaded.</div>
+          <div class="btn-row" style="justify-content:center;">
+            <button class="btn primary sm" id="imgPickBtn" type="button">Choose Image</button>
+            <button class="btn sm" id="imgSampleBtn" type="button">Load Sample Image</button>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-top:14px;">
+          <div>
+            <label for="imgFormat">Output Format</label>
+            <select id="imgFormat">
+              <option value="image/webp">WebP (Smallest)</option>
+              <option value="image/jpeg">JPEG</option>
+              <option value="image/png">PNG (Lossless)</option>
+            </select>
+          </div>
+          <div>
+            <label for="imgQuality">Quality (<span id="imgQualVal">85</span>%)</label>
+            <input id="imgQuality" type="range" min="10" max="100" value="85">
+          </div>
+          <div>
+            <label for="imgMaxW">Max Width (px, 0 = original)</label>
+            <input id="imgMaxW" type="number" min="0" step="10" value="0">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="imgConvertBtn" type="button" disabled>Convert &amp; Download</button>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="k">Original</div><div class="v" style="font-size:1rem;" id="imgOrigInfo">No file loaded</div></div>
+          <div class="stat"><div class="k">Converted Output</div><div class="v good" style="font-size:1rem;" id="imgOutInfo">—</div></div>
+        </div>
+        <img id="imgPreview" class="img-preview" alt="Converted image preview">
+      </div>
+
+      <!-- Password & UUID -->
+      <div class="panel" id="tool-password">
+        <div class="grid-2">
+          <div>
+            <h3 style="margin:0 0 10px;font-size:1rem;">Crypto-Secure Password</h3>
+            <div class="form-grid">
+              <div><label for="pwLen">Length (<span id="pwLenVal">18</span>)</label><input id="pwLen" type="range" min="8" max="64" value="18"></div>
+              <div>
+                <label>Character Sets</label>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:0.84rem;padding-top:6px;">
+                  <label style="display:inline-flex;align-items:center;gap:4px;margin:0;"><input id="pwUpper" type="checkbox" checked style="width:auto;">A-Z</label>
+                  <label style="display:inline-flex;align-items:center;gap:4px;margin:0;"><input id="pwLower" type="checkbox" checked style="width:auto;">a-z</label>
+                  <label style="display:inline-flex;align-items:center;gap:4px;margin:0;"><input id="pwNum" type="checkbox" checked style="width:auto;">0-9</label>
+                  <label style="display:inline-flex;align-items:center;gap:4px;margin:0;"><input id="pwSym" type="checkbox" checked style="width:auto;">!@#</label>
+                </div>
+              </div>
+            </div>
+            <input id="pwOut" type="text" readonly style="font-family:var(--mono);margin-top:10px;">
+            <div class="btn-row">
+              <button class="btn primary" id="pwGen" type="button">Generate Password</button>
+              <button class="btn" id="pwCopy" type="button">Copy</button>
+            </div>
+            <div class="status-msg ok" id="pwStrength">Strength: Strong</div>
+          </div>
+          <div>
+            <h3 style="margin:0 0 10px;font-size:1rem;">UUID v4 Generator</h3>
+            <label for="uuidCount">How many</label>
+            <input id="uuidCount" type="number" min="1" max="25" value="5">
+            <textarea id="uuidOut" readonly style="min-height:110px;margin-top:10px;"></textarea>
+            <div class="btn-row">
+              <button class="btn primary" id="uuidGen" type="button">Generate UUIDs</button>
+              <button class="btn" id="uuidCopy" type="button">Copy All</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color & Contrast -->
+      <div class="panel" id="tool-color">
+        <div class="form-grid">
+          <div><label for="colPick">Color Picker</label><input id="colPick" type="color" value="#38bdf8" style="height:44px;padding:4px;"></div>
+          <div><label for="colHex">HEX</label><input id="colHex" type="text" value="#38bdf8" style="font-family:var(--mono);"></div>
+          <div><label for="colRgb">RGB</label><input id="colRgb" type="text" readonly style="font-family:var(--mono);"></div>
+          <div><label for="colHsl">HSL</label><input id="colHsl" type="text" readonly style="font-family:var(--mono);"></div>
+        </div>
+        <div class="swatch-box" id="colSwatch" style="background:#38bdf8;">
+          <span style="color:#ffffff;">White Text Sample</span>
+          <span style="color:#000000;">Black Text Sample</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="k">Contrast vs White</div><div class="v" id="colCWhite">—</div></div>
+          <div class="stat"><div class="k">Contrast vs Black</div><div class="v" id="colCBlack">—</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 3: FREE AI TOOLS DIRECTORY (#90) ===================== -->
+    <section class="section" id="sec-ai-directory">
+      <div class="section-head">
+        <div>
+          <h2>Free AI Tools Directory</h2>
+          <p>Curated free and generous free-tier AI tools across writing, coding, design, audio, and local open-source models.</p>
+        </div>
+      </div>
+
+      <div class="dir-controls">
+        <input id="aiSearch" type="search" placeholder="Search AI tools by name, task, or tag (e.g. coding, image, local, audio)...">
+        <select id="aiCat">
+          <option value="all">All Categories</option>
+          <option value="Writing & Chat">Writing &amp; Chat</option>
+          <option value="Coding & Dev">Coding &amp; Dev</option>
+          <option value="Image & Design">Image &amp; Design</option>
+          <option value="Audio & Video">Audio &amp; Video</option>
+          <option value="Research & Productivity">Research &amp; Productivity</option>
+          <option value="Local & Open Source">Local &amp; Open Source</option>
+        </select>
+        <select id="aiPrice">
+          <option value="all">All Free Options</option>
+          <option value="100% Free">100% Free / Open Source</option>
+          <option value="Free Tier">Free Tier Available</option>
+        </select>
+      </div>
+
+      <div class="ad-slot" data-ad-slot="mid-feed" id="adMid">
+        <div><span class="ad-badge">Affiliate / Sponsor Slot</span> <span id="adMidText">Featured AI tool partner slot — add your affiliate URL in MONETIZATION_CONFIG.featuredPartner.</span></div>
+        <a id="featuredPartnerLink" href="#ai-directory" class="btn sm">Partner Slot</a>
+      </div>
+
+      <div id="aiCountStatus" style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;">Showing 24 tools</div>
+      <div class="dir-grid" id="aiGrid"></div>
+    </section>
+
+    <div class="affiliate-bar" data-affiliate-slot="footer-cta">
+      <div>
+        <strong style="font-size:0.96rem;">Recommended Stack &amp; Partner Tools</strong>
+        <div style="font-size:0.84rem;color:var(--muted);">Disclosure: Some outbound links may become affiliate links once configured, at zero extra cost to you.</div>
+      </div>
+      <div class="ad-slot" data-ad-slot="footer-banner" style="margin:0;padding:8px 12px;">
+        <span class="ad-badge">Ad Slot · Footer</span>
+        <span>300×250 / native unit placeholder</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span>ToolSpark · 100% client-side static web tools · Zero tracking, zero server uploads.</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="disclosure.html">Disclosure</a> · <a href="mailto:jjcreative@mail.grokbot.com">Contact</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // MONETIZATION & DEPLOY CONFIG (Edit here — zero external scripts by default)
+    // =========================================================================
+    const MONETIZATION_CONFIG = {
+      adNetworkEnabled: false,
+      featuredPartner: {
+        label: "Explore Top Free AI Tools",
+        url: "" // Paste affiliate URL here when approved
+      },
+      // Map any AI directory tool slug -> your affiliate/referral URL
+      affiliates: {
+        // Example: "perplexity": "https://your-affiliate-link.example"
+      }
+    };
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    const $ = (id) => document.getElementById(id);
+    const fmtUSD = (n) => {
+      if (!Number.isFinite(n)) return "$0.00";
+      return n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+    };
+    const fmtNum = (n, d = 2) => {
+      if (!Number.isFinite(n)) return "0";
+      return Number(n.toFixed(d)).toLocaleString("en-US", { maximumFractionDigits: d });
+    };
+    async function copyText(text, statusEl) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        if (statusEl) { statusEl.textContent = "Copied to clipboard."; statusEl.className = "status-msg ok"; }
+      } catch {
+        if (statusEl) { statusEl.textContent = "Copy blocked by browser — select and press Ctrl/Cmd+C."; statusEl.className = "status-msg"; }
+      }
+    }
+
+    // =========================================================================
+    // THEME & NAVIGATION
+    // =========================================================================
+    const rootEl = document.documentElement;
+    const savedTheme = (() => { try { return localStorage.getItem("ts_theme"); } catch { return null; } })();
+    if (savedTheme === "light" || savedTheme === "dark") rootEl.setAttribute("data-theme", savedTheme);
+    function syncThemeBtn() {
+      $("themeToggle").textContent = rootEl.getAttribute("data-theme") === "dark" ? "Light mode" : "Dark mode";
+    }
+    syncThemeBtn();
+    $("themeToggle").addEventListener("click", () => {
+      const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      rootEl.setAttribute("data-theme", next);
+      try { localStorage.setItem("ts_theme", next); } catch {}
+      syncThemeBtn();
+    });
+
+    function showSection(name) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.section === name));
+      document.querySelectorAll(".section").forEach((s) => s.classList.toggle("active", s.id === "sec-" + name));
+    }
+    function showSubPanel(group, panelId) {
+      const container = document.querySelector(`.subtabs[data-group="${group}"]`);
+      if (!container) return;
+      container.querySelectorAll(".subtab").forEach((b) => b.classList.toggle("active", b.dataset.panel === panelId));
+      const sec = container.closest(".section");
+      sec.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === panelId));
+    }
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const s = btn.dataset.section;
+        showSection(s);
+        history.replaceState(null, "", "#" + s);
+      });
+    });
+    document.querySelectorAll(".subtabs").forEach((groupEl) => {
+      const group = groupEl.dataset.group;
+      groupEl.querySelectorAll(".subtab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          showSubPanel(group, btn.dataset.panel);
+          const secName = group === "calc" ? "calculators" : "tools";
+          history.replaceState(null, "", `#${secName}/${btn.dataset.panel.replace(/^(calc|tool)-/, "")}`);
+        });
+      });
+    });
+    $("globalJump").addEventListener("change", (e) => {
+      const v = e.target.value;
+      if (!v) return;
+      const [sec, sub] = v.split(":");
+      showSection(sec);
+      if (sec === "calculators") showSubPanel("calc", "calc-" + sub);
+      if (sec === "tools") showSubPanel("tool", "tool-" + sub);
+      history.replaceState(null, "", sub && sub !== "all" ? `#${sec}/${sub}` : `#${sec}`);
+      e.target.value = "";
+    });
+    function applyHash() {
+      const raw = (location.hash || "#calculators").replace(/^#/, "");
+      const [sec, sub] = raw.split("/");
+      if (["calculators", "tools", "ai-directory"].includes(sec)) {
+        showSection(sec);
+        if (sec === "calculators" && sub) showSubPanel("calc", "calc-" + sub);
+        if (sec === "tools" && sub) showSubPanel("tool", "tool-" + sub);
+      }
+    }
+    window.addEventListener("hashchange", applyHash);
+    applyHash();
+
+    // =========================================================================
+    // CALCULATORS (#33)
+    // =========================================================================
+    function calcCompound() {
+      const P = Math.max(0, +$("ciPrincipal").value || 0);
+      const M = Math.max(0, +$("ciMonthly").value || 0);
+      const r = Math.max(0, +$("ciRate").value || 0) / 100;
+      const yrs = Math.max(0, +$("ciYears").value || 0);
+      const n = Math.max(1, +$("ciFreq").value || 12);
+      const totalMonths = Math.round(yrs * 12);
+      let bal = P;
+      const effMonthlyRate = Math.pow(1 + r / n, n / 12) - 1;
+      for (let i = 0; i < totalMonths; i++) {
+        bal = bal * (1 + effMonthlyRate) + M;
+      }
+      const contrib = P + M * totalMonths;
+      const interest = Math.max(0, bal - contrib);
+      $("ciFuture").textContent = fmtUSD(bal);
+      $("ciContrib").textContent = fmtUSD(contrib);
+      $("ciInterest").textContent = fmtUSD(interest);
+      $("ciMult").textContent = contrib > 0 ? (bal / contrib).toFixed(2) + "x" : "0.00x";
+      const pctA = bal > 0 ? Math.min(100, (contrib / bal) * 100) : 50;
+      $("ciBarA").style.width = pctA.toFixed(1) + "%";
+      $("ciBarB").style.width = (100 - pctA).toFixed(1) + "%";
+    }
+    ["ciPrincipal", "ciMonthly", "ciRate", "ciYears", "ciFreq"].forEach((id) => $(id).addEventListener("input", calcCompound));
+    calcCompound();
+
+    function calcLoan() {
+      const P = Math.max(0, +$("lnAmount").value || 0);
+      const r = Math.max(0, +$("lnRate").value || 0) / 100 / 12;
+      const n = Math.max(1, Math.round((+$("lnYears").value || 1) * 12));
+      const extra = Math.max(0, +$("lnExtra").value || 0);
+      const basePmt = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      let bal = P, months = 0, totalInt = 0;
+      const pmt = basePmt + extra;
+      while (bal > 0.01 && months < 1200) {
+        const interest = bal * r;
+        const princ = Math.min(bal, Math.max(0, pmt - interest));
+        if (princ <= 0) break;
+        bal -= princ;
+        totalInt += interest;
+        months++;
+      }
+      const totalCost = P + totalInt;
+      $("lnMonthly").textContent = fmtUSD(pmt);
+      $("lnInterest").textContent = fmtUSD(totalInt);
+      $("lnTotal").textContent = fmtUSD(totalCost);
+      const y = Math.floor(months / 12), m = months % 12;
+      $("lnPayoff").textContent = `${y}y ${m}m`;
+      const pctP = totalCost > 0 ? (P / totalCost) * 100 : 100;
+      $("lnBarA").style.width = pctP.toFixed(1) + "%";
+      $("lnBarB").style.width = (100 - pctP).toFixed(1) + "%";
+    }
+    ["lnAmount", "lnRate", "lnYears", "lnExtra"].forEach((id) => $(id).addEventListener("input", calcLoan));
+    calcLoan();
+
+    function calcPercent() {
+      const x = +$("pctX").value || 0, y = +$("pctY").value || 0;
+      $("pctRes1").textContent = fmtNum((x / 100) * y, 4);
+      const f = +$("pctFrom").value || 0, t = +$("pctTo").value || 0;
+      if (f === 0) {
+        $("pctRes2").textContent = "—";
+      } else {
+        const ch = ((t - f) / Math.abs(f)) * 100;
+        $("pctRes2").textContent = (ch >= 0 ? "+" : "") + ch.toFixed(2) + "%";
+        $("pctRes2").className = "v " + (ch >= 0 ? "good" : "bad");
+      }
+      const cost = +$("pmCost").value || 0, price = +$("pmPrice").value || 0;
+      const profit = price - cost;
+      const margin = price !== 0 ? (profit / price) * 100 : 0;
+      const markup = cost !== 0 ? (profit / cost) * 100 : 0;
+      $("pctRes3").textContent = margin.toFixed(2) + "% margin";
+      $("pctRes3Sub").textContent = `${markup.toFixed(2)}% markup · ${fmtUSD(profit)} profit`;
+    }
+    ["pctX", "pctY", "pctFrom", "pctTo", "pmCost", "pmPrice"].forEach((id) => $(id).addEventListener("input", calcPercent));
+    calcPercent();
+
+    function calcSalary() {
+      const mode = $("salMode").value;
+      const amt = Math.max(0, +$("salAmount").value || 0);
+      const hrs = Math.max(1, +$("salHours").value || 40);
+      const wks = Math.max(1, +$("salWeeks").value || 50);
+      const tax = Math.min(90, Math.max(0, +$("salTax").value || 0)) / 100;
+      const annual = mode === "hourly" ? amt * hrs * wks : amt;
+      const hourly = annual / (hrs * wks);
+      $("salHr").textContent = fmtUSD(hourly) + "/hr";
+      $("salMo").textContent = fmtUSD(annual / 12);
+      $("salYr").textContent = fmtUSD(annual);
+      $("salNet").textContent = fmtUSD(annual * (1 - tax));
+    }
+    ["salMode", "salAmount", "salHours", "salWeeks", "salTax"].forEach((id) => $(id).addEventListener("input", calcSalary));
+    calcSalary();
+
+    function calcTip() {
+      const bill = Math.max(0, +$("tipBill").value || 0);
+      const pct = Math.max(0, +$("tipPct").value || 0);
+      const ppl = Math.max(1, Math.round(+$("tipPeople").value || 1));
+      const tip = bill * (pct / 100);
+      const tot = bill + tip;
+      $("tipAmt").textContent = fmtUSD(tip);
+      $("tipTot").textContent = fmtUSD(tot);
+      $("tipPer").textContent = fmtUSD(tot / ppl);
+    }
+    ["tipBill", "tipPct", "tipPeople"].forEach((id) => $(id).addEventListener("input", calcTip));
+    document.querySelectorAll("[data-tip]").forEach((b) => b.addEventListener("click", () => { $("tipPct").value = b.dataset.tip; calcTip(); }));
+    calcTip();
+
+    function calcRoi() {
+      const cost = +$("roiCost").value || 0, ret = +$("roiReturn").value || 0;
+      const profit = ret - cost;
+      const roi = cost !== 0 ? (profit / cost) * 100 : 0;
+      $("roiProfit").textContent = fmtUSD(profit);
+      $("roiProfit").className = "v " + (profit >= 0 ? "good" : "bad");
+      $("roiPct").textContent = (roi >= 0 ? "+" : "") + roi.toFixed(2) + "%";
+      const fixed = Math.max(0, +$("beFixed").value || 0);
+      const price = Math.max(0, +$("bePrice").value || 0);
+      const vcost = Math.max(0, +$("beVar").value || 0);
+      const contrib = price - vcost;
+      if (contrib <= 0) {
+        $("beUnits").textContent = "N/A";
+        $("beRev").textContent = "Price must exceed variable cost";
+      } else {
+        const units = Math.ceil(fixed / contrib);
+        $("beUnits").textContent = units.toLocaleString("en-US");
+        $("beRev").textContent = fmtUSD(units * price);
+      }
+    }
+    ["roiCost", "roiReturn", "beFixed", "bePrice", "beVar"].forEach((id) => $(id).addEventListener("input", calcRoi));
+    calcRoi();
+
+    // =========================================================================
+    // MICRO-TOOLS (#99)
+    // =========================================================================
+    const UNITS = {
+      length: { m: ["Meters", 1], km: ["Kilometers", 1000], cm: ["Centimeters", 0.01], mm: ["Millimeters", 0.001], mi: ["Miles", 1609.344], yd: ["Yards", 0.9144], ft: ["Feet", 0.3048], in: ["Inches", 0.0254] },
+      weight: { kg: ["Kilograms", 1], g: ["Grams", 0.001], lb: ["Pounds", 0.45359237], oz: ["Ounces", 0.028349523125], t: ["Metric Tons", 1000] },
+      temp: { c: ["Celsius", 1], f: ["Fahrenheit", 1], k: ["Kelvin", 1] },
+      data: { b: ["Bytes", 1], kb: ["KB (1024 B)", 1024], mb: ["MB", 1048576], gb: ["GB", 1073741824], tb: ["TB", 1099511627776] },
+      speed: { mps: ["m/s", 1], kph: ["km/h", 1 / 3.6], mph: ["mph", 0.44704], kn: ["Knots", 0.514444] },
+      time: { s: ["Seconds", 1], min: ["Minutes", 60], hr: ["Hours", 3600], d: ["Days", 86400], wk: ["Weeks", 604800] }
+    };
+    function populateUnits() {
+      const cat = $("uCat").value;
+      const entries = Object.entries(UNITS[cat]);
+      const html = entries.map(([k, [label]]) => `<option value="${k}">${label}</option>`).join("");
+      $("uFrom").innerHTML = html;
+      $("uTo").innerHTML = html;
+      if (entries.length > 1) $("uTo").selectedIndex = 1;
+      convertUnit();
+    }
+    function convertUnit() {
+      const cat = $("uCat").value, v = +$("uVal").value, from = $("uFrom").value, to = $("uTo").value;
+      if (!Number.isFinite(v)) { $("uOut").textContent = "—"; return; }
+      let res = 0;
+      if (cat === "temp") {
+        let c = from === "c" ? v : from === "f" ? (v - 32) * 5 / 9 : v - 273.15;
+        res = to === "c" ? c : to === "f" ? c * 9 / 5 + 32 : c + 273.15;
+      } else {
+        res = (v * UNITS[cat][from][1]) / UNITS[cat][to][1];
+      }
+      const outStr = `${fmtNum(res, 6)} ${UNITS[cat][to][0]}`;
+      $("uOut").textContent = outStr;
+      $("uFormula").textContent = `${v} ${from} = ${fmtNum(res, 6)} ${to}`;
+    }
+    $("uCat").addEventListener("change", populateUnits);
+    ["uVal", "uFrom", "uTo"].forEach((id) => $(id).addEventListener("input", convertUnit));
+    $("uSwap").addEventListener("click", () => {
+      const a = $("uFrom").value; $("uFrom").value = $("uTo").value; $("uTo").value = a; convertUnit();
+    });
+    $("uCopy").addEventListener("click", () => copyText($("uOut").textContent));
+    populateUnits();
+
+    // JSON Tool
+    function sortObj(o) {
+      if (Array.isArray(o)) return o.map(sortObj);
+      if (o && typeof o === "object") {
+        return Object.keys(o).sort().reduce((acc, k) => { acc[k] = sortObj(o[k]); return acc; }, {});
+      }
+      return o;
+    }
+    function runJson(mode) {
+      const raw = $("jsonIn").value;
+      if (!raw.trim()) { $("jsonStatus").textContent = "Empty input."; $("jsonStatus").className = "status-msg"; return; }
+      try {
+        let parsed = JSON.parse(raw);
+        if (mode === "sort") parsed = sortObj(parsed);
+        const out = mode === "min" ? JSON.stringify(parsed) : JSON.stringify(parsed, null, mode === "4" ? 4 : 2);
+        $("jsonIn").value = out;
+        $("jsonStatus").textContent = `Valid JSON · ${new Blob([out]).size.toLocaleString()} bytes`;
+        $("jsonStatus").className = "status-msg ok";
+      } catch (err) {
+        $("jsonStatus").textContent = "Invalid JSON: " + err.message;
+        $("jsonStatus").className = "status-msg err";
+      }
+    }
+    $("jsonFmt2").addEventListener("click", () => runJson("2"));
+    $("jsonFmt4").addEventListener("click", () => runJson("4"));
+    $("jsonMin").addEventListener("click", () => runJson("min"));
+    $("jsonSort").addEventListener("click", () => runJson("sort"));
+    $("jsonCopy").addEventListener("click", () => copyText($("jsonIn").value, $("jsonStatus")));
+    $("jsonClear").addEventListener("click", () => { $("jsonIn").value = ""; $("jsonStatus").textContent = "Cleared."; $("jsonStatus").className = "status-msg"; });
+
+    // Text Tool
+    function updateTextStats() {
+      const t = $("txtIn").value;
+      const words = t.trim() ? t.trim().split(/\s+/).length : 0;
+      const lines = t ? t.split(/\r?\n/).length : 0;
+      const secs = Math.ceil((words / 220) * 60);
+      $("txtWords").textContent = words.toLocaleString();
+      $("txtChars").textContent = t.length.toLocaleString();
+      $("txtLines").textContent = lines.toLocaleString();
+      $("txtRead").textContent = secs < 60 ? `${secs}s` : `${Math.ceil(secs / 60)}m`;
+    }
+    $("txtIn").addEventListener("input", updateTextStats);
+    document.querySelectorAll("[data-txt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const op = btn.dataset.txt;
+        let t = $("txtIn").value;
+        try {
+          if (op === "upper") t = t.toUpperCase();
+          else if (op === "lower") t = t.toLowerCase();
+          else if (op === "title") t = t.replace(/\w\S*/g, (w) => w[0].toUpperCase() + w.slice(1).toLowerCase());
+          else if (op === "camel") t = t.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (_, c) => c.toUpperCase());
+          else if (op === "snake") t = t.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+          else if (op === "kebab") t = t.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+          else if (op === "dedupe") t = [...new Set(t.split(/\r?\n/))].join("\n");
+          else if (op === "trim") t = t.split(/\r?\n/).map((l) => l.trim().replace(/\s+/g, " ")).join("\n").trim();
+          else if (op === "b64enc") t = btoa(unescape(encodeURIComponent(t)));
+          else if (op === "b64dec") t = decodeURIComponent(escape(atob(t.trim())));
+          else if (op === "urlenc") t = encodeURIComponent(t);
+          else if (op === "urldec") t = decodeURIComponent(t);
+          $("txtIn").value = t;
+          $("txtStatus").textContent = `Applied ${btn.textContent}.`;
+          $("txtStatus").className = "status-msg ok";
+          updateTextStats();
+        } catch (err) {
+          $("txtStatus").textContent = "Transform error: " + err.message;
+          $("txtStatus").className = "status-msg err";
+        }
+      });
+    });
+    $("txtCopy").addEventListener("click", () => copyText($("txtIn").value, $("txtStatus")));
+    updateTextStats();
+
+    // Image Converter (100% Client-Side Canvas)
+    let loadedImg = null, loadedName = "image", loadedBytes = 0, lastBlobUrl = null;
+    function loadImgFromBlob(blob, name) {
+      loadedName = (name || "image").replace(/\.[^.]+$/, "");
+      loadedBytes = blob.size;
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        loadedImg = img;
+        URL.revokeObjectURL(url);
+        $("imgOrigInfo").textContent = `${img.width}×${img.height}px · ${(loadedBytes / 1024).toFixed(1)} KB`;
+        $("imgConvertBtn").disabled = false;
+        renderImagePreview(false);
+      };
+      img.src = url;
+    }
+    function renderImagePreview(triggerDownload) {
+      if (!loadedImg) return;
+      const fmt = $("imgFormat").value;
+      const qual = (+$("imgQuality").value || 85) / 100;
+      const maxW = Math.max(0, +$("imgMaxW").value || 0);
+      let w = loadedImg.width, h = loadedImg.height;
+      if (maxW > 0 && w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (fmt === "image/jpeg") { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); }
+      ctx.drawImage(loadedImg, 0, 0, w, h);
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
+        lastBlobUrl = URL.createObjectURL(blob);
+        $("imgPreview").src = lastBlobUrl;
+        $("imgPreview").style.display = "block";
+        const ext = fmt.split("/")[1];
+        const diff = loadedBytes > 0 ? Math.round((1 - blob.size / loadedBytes) * 100) : 0;
+        $("imgOutInfo").textContent = `${w}×${h}px · ${(blob.size / 1024).toFixed(1)} KB (${ext.toUpperCase()}, ${diff >= 0 ? diff + "% smaller" : Math.abs(diff) + "% larger"})`;
+        if (triggerDownload) {
+          const a = document.createElement("a");
+          a.href = lastBlobUrl;
+          a.download = `${loadedName}-converted.${ext}`;
+          a.click();
+        }
+      }, fmt, qual);
+    }
+    $("imgPickBtn").addEventListener("click", (e) => { e.stopPropagation(); $("imgFile").click(); });
+    $("imgDrop").addEventListener("click", () => $("imgFile").click());
+    $("imgDrop").addEventListener("dragover", (e) => { e.preventDefault(); $("imgDrop").classList.add("drag"); });
+    $("imgDrop").addEventListener("dragleave", () => $("imgDrop").classList.remove("drag"));
+    $("imgDrop").addEventListener("drop", (e) => {
+      e.preventDefault(); $("imgDrop").classList.remove("drag");
+      if (e.dataTransfer.files[0]) loadImgFromBlob(e.dataTransfer.files[0], e.dataTransfer.files[0].name);
+    });
+    $("imgFile").addEventListener("change", (e) => {
+      if (e.target.files[0]) loadImgFromBlob(e.target.files[0], e.target.files[0].name);
+    });
+    $("imgSampleBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const c = document.createElement("canvas"); c.width = 640; c.height = 360;
+      const ctx = c.getContext("2d");
+      const g = ctx.createLinearGradient(0, 0, 640, 360);
+      g.addColorStop(0, "#0284c7"); g.addColorStop(1, "#4f46e5");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 640, 360);
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 36px sans-serif"; ctx.fillText("ToolSpark Sample 640×360", 90, 190);
+      c.toBlob((blob) => loadImgFromBlob(blob, "sample.png"), "image/png");
+    });
+    $("imgQuality").addEventListener("input", () => { $("imgQualVal").textContent = $("imgQuality").value; renderImagePreview(false); });
+    $("imgFormat").addEventListener("change", () => renderImagePreview(false));
+    $("imgMaxW").addEventListener("input", () => renderImagePreview(false));
+    $("imgConvertBtn").addEventListener("click", () => renderImagePreview(true));
+
+    // Password & UUID
+    function genPassword() {
+      const len = +$("pwLen").value || 18;
+      $("pwLenVal").textContent = len;
+      let pool = "";
+      if ($("pwUpper").checked) pool += "ABCDEFGHJKLMNPQRSTUVWXYZ";
+      if ($("pwLower").checked) pool += "abcdefghijkmnopqrstuvwxyz";
+      if ($("pwNum").checked) pool += "23456789";
+      if ($("pwSym").checked) pool += "!@#$%^&*()-_=+[]{}";
+      if (!pool) pool = "abcdefghijkmnopqrstuvwxyz23456789";
+      const arr = new Uint32Array(len);
+      crypto.getRandomValues(arr);
+      let out = "";
+      for (let i = 0; i < len; i++) out += pool[arr[i] % pool.length];
+      $("pwOut").value = out;
+      const entropy = Math.round(len * Math.log2(pool.length));
+      $("pwStrength").textContent = `Entropy: ~${entropy} bits (${entropy >= 90 ? "Very Strong" : entropy >= 65 ? "Strong" : "Moderate"})`;
+    }
+    ["pwLen", "pwUpper", "pwLower", "pwNum", "pwSym"].forEach((id) => $(id).addEventListener("input", genPassword));
+    $("pwGen").addEventListener("click", genPassword);
+    $("pwCopy").addEventListener("click", () => copyText($("pwOut").value, $("pwStrength")));
+    genPassword();
+
+    function genUuids() {
+      const count = Math.min(25, Math.max(1, +$("uuidCount").value || 5));
+      const list = [];
+      for (let i = 0; i < count; i++) {
+        if (crypto.randomUUID) list.push(crypto.randomUUID());
+        else {
+          const b = new Uint8Array(16); crypto.getRandomValues(b);
+          b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+          const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+          list.push(`${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`);
+        }
+      }
+      $("uuidOut").value = list.join("\n");
+    }
+    $("uuidGen").addEventListener("click", genUuids);
+    $("uuidCopy").addEventListener("click", () => copyText($("uuidOut").value));
+    genUuids();
+
+    // Color & Contrast
+    function hexToRgb(hex) {
+      const m = hex.trim().replace(/^#/, "");
+      if (!/^[0-9a-fA-F]{6}$/.test(m)) return null;
+      return [parseInt(m.slice(0, 2), 16), parseInt(m.slice(2, 4), 16), parseInt(m.slice(4, 6), 16)];
+    }
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      return [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+    }
+    function relLum(r, g, b) {
+      const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    }
+    function syncColor(hex) {
+      const rgb = hexToRgb(hex);
+      if (!rgb) return;
+      const norm = "#" + hex.trim().replace(/^#/, "").toLowerCase();
+      $("colPick").value = norm;
+      $("colHex").value = norm;
+      $("colRgb").value = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+      const hsl = rgbToHsl(...rgb);
+      $("colHsl").value = `hsl(${hsl[0]}, ${hsl[1]}%, ${hsl[2]}%)`;
+      $("colSwatch").style.background = norm;
+      const L = relLum(...rgb);
+      const cw = (1.05) / (L + 0.05);
+      const cb = (L + 0.05) / 0.05;
+      const tag = (r) => r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA Large" : "Fail";
+      $("colCWhite").textContent = `${cw.toFixed(2)}:1 (${tag(cw)})`;
+      $("colCBlack").textContent = `${cb.toFixed(2)}:1 (${tag(cb)})`;
+    }
+    $("colPick").addEventListener("input", (e) => syncColor(e.target.value));
+    $("colHex").addEventListener("input", (e) => syncColor(e.target.value));
+    syncColor("#38bdf8");
+
+    // =========================================================================
+    // FREE AI TOOLS DIRECTORY (#90)
+    // =========================================================================
+    const AI_TOOLS = [
+      { slug: "chatgpt", name: "ChatGPT", cat: "Writing & Chat", price: "Free Tier", desc: "General-purpose AI chat for drafting, brainstorming, and summarizing.", url: "https://chatgpt.com", tags: ["chat", "writing", "assistant"] },
+      { slug: "claude", name: "Claude", cat: "Writing & Chat", price: "Free Tier", desc: "Strong long-context writing, document analysis, and structured reasoning.", url: "https://claude.ai", tags: ["writing", "analysis", "docs"] },
+      { slug: "gemini", name: "Google Gemini", cat: "Writing & Chat", price: "Free Tier", desc: "Multimodal assistant integrated with Google Search and Workspace workflows.", url: "https://gemini.google.com", tags: ["multimodal", "google", "chat"] },
+      { slug: "grok", name: "Grok", cat: "Writing & Chat", price: "Free Tier", desc: "Fast conversational AI with real-time web and social context.", url: "https://grok.com", tags: ["realtime", "news", "chat"] },
+      { slug: "deepseek", name: "DeepSeek Chat", cat: "Writing & Chat", price: "100% Free", desc: "Open-weight reasoning and coding model with free web access.", url: "https://chat.deepseek.com", tags: ["reasoning", "open-weight", "math"] },
+      { slug: "perplexity", name: "Perplexity", cat: "Research & Productivity", price: "Free Tier", desc: "AI answer engine that cites live web sources for fast research.", url: "https://www.perplexity.ai", tags: ["search", "citations", "research"] },
+      { slug: "notebooklm", name: "NotebookLM", cat: "Research & Productivity", price: "100% Free", desc: "Upload PDFs, notes, and links to get grounded Q&A and audio overviews.", url: "https://notebooklm.google.com", tags: ["pdf", "study", "podcast"] },
+      { slug: "gamma", name: "Gamma", cat: "Research & Productivity", price: "Free Tier", desc: "Turn outlines or notes into clean slide decks and web pages quickly.", url: "https://gamma.app", tags: ["slides", "presentations", "docs"] },
+      { slug: "notion-ai", name: "Excalidraw + AI", cat: "Research & Productivity", price: "100% Free", desc: "Free whiteboard with text-to-diagram generation for architecture and flows.", url: "https://excalidraw.com", tags: ["diagrams", "whiteboard", "mermaid"] },
+      { slug: "github-copilot", name: "GitHub Copilot Free", cat: "Coding & Dev", price: "Free Tier", desc: "Inline code completions and chat inside VS Code and GitHub.", url: "https://github.com/features/copilot", tags: ["code", "vscode", "autocomplete"] },
+      { slug: "cursor", name: "Cursor", cat: "Coding & Dev", price: "Free Tier", desc: "AI-first code editor with codebase search and multi-file edits.", url: "https://cursor.com", tags: ["ide", "coding", "refactor"] },
+      { slug: "v0", name: "v0 by Vercel", cat: "Coding & Dev", price: "Free Tier", desc: "Generate responsive React and Tailwind UI components from prompts.", url: "https://v0.dev", tags: ["ui", "frontend", "react"] },
+      { slug: "huggingface", name: "Hugging Face Spaces", cat: "Coding & Dev", price: "100% Free", desc: "Thousands of free community-hosted open-source AI demos and models.", url: "https://huggingface.co/spaces", tags: ["open-source", "models", "demos"] },
+      { slug: "ideogram", name: "Ideogram", cat: "Image & Design", price: "Free Tier", desc: "AI image generator known for crisp typography, posters, and logos.", url: "https://ideogram.ai", tags: ["typography", "posters", "images"] },
+      { slug: "canva", name: "Canva Magic Studio", cat: "Image & Design", price: "Free Tier", desc: "Templates plus AI layout, background removal, and social graphics.", url: "https://www.canva.com", tags: ["design", "social", "templates"] },
+      { slug: "leonardo", name: "Leonardo AI", cat: "Image & Design", price: "Free Tier", desc: "Daily free tokens for concept art, product mockups, and textures.", url: "https://leonardo.ai", tags: ["art", "mockups", "images"] },
+      { slug: "upscayl", name: "Upscayl", cat: "Image & Design", price: "100% Free", desc: "Open-source desktop AI image upscaler that runs locally on your GPU.", url: "https://upscayl.org", tags: ["upscale", "local", "open-source"] },
+      { slug: "elevenlabs", name: "ElevenLabs", cat: "Audio & Video", price: "Free Tier", desc: "Natural text-to-speech and voice generation with a monthly free quota.", url: "https://elevenlabs.io", tags: ["tts", "voice", "audio"] },
+      { slug: "suno", name: "Suno", cat: "Audio & Video", price: "Free Tier", desc: "Generate full songs and instrumental tracks from text prompts.", url: "https://suno.com", tags: ["music", "audio", "songs"] },
+      { slug: "capcut", name: "CapCut Web", cat: "Audio & Video", price: "Free Tier", desc: "Browser video editor with auto-captions, script-to-video, and cutouts.", url: "https://www.capcut.com", tags: ["video", "captions", "shorts"] },
+      { slug: "ollama", name: "Ollama", cat: "Local & Open Source", price: "100% Free", desc: "Run Llama, Qwen, Mistral, and DeepSeek models privately on your own computer.", url: "https://ollama.com", tags: ["local", "llm", "privacy"] },
+      { slug: "lmstudio", name: "LM Studio", cat: "Local & Open Source", price: "100% Free", desc: "Desktop app for downloading and chatting with local GGUF models offline.", url: "https://lmstudio.ai", tags: ["local", "offline", "gguf"] },
+      { slug: "openwebui", name: "Open WebUI", cat: "Local & Open Source", price: "100% Free", desc: "Self-hosted ChatGPT-style interface for Ollama and OpenAI-compatible APIs.", url: "https://openwebui.com", tags: ["self-hosted", "ui", "ollama"] },
+      { slug: "whisper", name: "Whisper (OpenAI OSS)", cat: "Local & Open Source", price: "100% Free", desc: "Open-source speech-to-text transcription you can run locally at zero cost.", url: "https://github.com/openai/whisper", tags: ["transcription", "audio", "open-source"] }
+    ];
+
+    $("aiCountPill").textContent = `${AI_TOOLS.length} Free AI Tools`;
+    if (MONETIZATION_CONFIG.featuredPartner.url) {
+      $("featuredPartnerLink").href = MONETIZATION_CONFIG.featuredPartner.url;
+      $("featuredPartnerLink").textContent = MONETIZATION_CONFIG.featuredPartner.label;
+      $("featuredPartnerLink").target = "_blank";
+      $("featuredPartnerLink").rel = "noopener noreferrer sponsored";
+    }
+
+    function renderAiDirectory() {
+      const q = $("aiSearch").value.trim().toLowerCase();
+      const cat = $("aiCat").value;
+      const price = $("aiPrice").value;
+      const filtered = AI_TOOLS.filter((t) => {
+        if (cat !== "all" && t.cat !== cat) return false;
+        if (price !== "all" && t.price !== price) return false;
+        if (q) {
+          const hay = `${t.name} ${t.cat} ${t.desc} ${t.tags.join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      $("aiCountStatus").textContent = `Showing ${filtered.length} of ${AI_TOOLS.length} tools`;
+      const grid = $("aiGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="panel active" style="grid-column:1/-1;text-align:center;color:var(--muted);">No tools matched your filter. Try clearing the search box.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map((t) => {
+        const affUrl = MONETIZATION_CONFIG.affiliates[t.slug];
+        const href = affUrl || t.url;
+        const rel = affUrl ? "noopener noreferrer sponsored" : "noopener noreferrer";
+        const badgeCls = t.price === "100% Free" ? "free" : "tier";
+        return `
+          <article class="dir-card">
+            <div>
+              <h3>${t.name}</h3>
+              <p>${t.desc}</p>
+              <div class="badges">
+                <span class="badge ${badgeCls}">${t.price}</span>
+                <span class="badge">${t.cat}</span>
+                ${t.tags.map((g) => `<span class="badge">#${g}</span>`).join("")}
+              </div>
+            </div>
+            <div class="card-foot">
+              <span style="color:var(--muted);">${affUrl ? "Partner link" : "Direct link"}</span>
+              <a class="btn sm" href="${href}" target="_blank" rel="${rel}" data-affiliate-key="${t.slug}">Open Tool ↗</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+    ["aiSearch", "aiCat", "aiPrice"].forEach((id) => $(id).addEventListener("input", renderAiDirectory));
+    renderAiDirectory();
+  </script>
+</body>
+</html>
