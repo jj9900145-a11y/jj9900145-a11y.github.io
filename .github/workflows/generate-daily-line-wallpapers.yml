@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -35,10 +37,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
           git add daily-line/wallpapers/*.png
           if git diff --staged --quiet; then
             echo "No wallpaper changes."
             exit 0
           fi
           git commit -m "Add Daily Line wallpaper PNGs"
+          git pull --rebase origin main
           git push
