@@ -158,6 +158,7 @@
       .panel { padding: 15px; }
     }
   
+    .calc-disclaimer { margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--muted); }
     /* qa: hide empty ad slots */
     .ad-slot, .affiliate-bar, [data-ad-slot], [data-affiliate-slot] { display: none !important; }
   </style>
@@ -231,6 +232,7 @@
         <div>
           <h2>Free Online Calculators</h2>
           <p>Instant financial, business, and everyday calculations with clear breakdowns.</p>
+          <p class="calc-disclaimer">Estimates only, not financial advice.</p>
         </div>
       </div>
 
@@ -649,7 +651,6 @@ Clean text, convert case, or encode Base64 in one click.</textarea>
       },
       // Map any AI directory tool slug -> your affiliate/referral URL
       affiliates: {
-        // Example: "perplexity": "https://your-affiliate-link.example"
       }
     };
 
