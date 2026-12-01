@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jj9900145-a11y.github.io/toolspark/sitemap.xml
