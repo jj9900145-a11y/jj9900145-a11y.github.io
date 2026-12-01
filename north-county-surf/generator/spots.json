@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "oceanside-pier",
+    "name": "Oceanside Pier",
+    "lat": 33.1934,
+    "lon": -117.386,
+    "guide": "Beach break on both sides of the pier. Paid lots and street parking nearby; check posted rates when you arrive. Busy on weekends; stay 100 feet from the pier pilings."
+  },
+  {
+    "slug": "tamarack",
+    "name": "Tamarack (Carlsbad)",
+    "lat": 33.145,
+    "lon": -117.346,
+    "guide": "Mellow beach break with a seawall lot. Good for longboards and beginners on small days."
+  },
+  {
+    "slug": "moonlight-beach",
+    "name": "Moonlight Beach (Encinitas)",
+    "lat": 33.048,
+    "lon": -117.298,
+    "guide": "Family beach with lifeguards, restrooms and a lot that fills early. Waves are usually small and crowded."
+  },
+  {
+    "slug": "swamis",
+    "name": "Swami's (Encinitas)",
+    "lat": 33.0347,
+    "lon": -117.293,
+    "guide": "Reef point break below the stairs at Seacliff Park. Advanced surfers and a strong local crowd; respect the lineup."
+  },
+  {
+    "slug": "cardiff-reef",
+    "name": "Cardiff Reef",
+    "lat": 33.015,
+    "lon": -117.283,
+    "guide": "Reef break near the San Elijo Lagoon mouth. Often better around mid tide, though conditions vary; paid state beach parking."
+  }
+]

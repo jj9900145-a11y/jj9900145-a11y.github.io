@@ -1,0 +1,67 @@
+name: Refresh North County surf
+
+on:
+  schedule:
+    # Twice daily at 5:00 AM and 2:00 PM America/Los_Angeles, year-round.
+    # cron is UTC, so both PST and PDT instants are listed; the job exits
+    # early unless the Pacific Time hour is 05 or 14.
+    - cron: "0 12 * * *"
+    - cron: "0 13 * * *"
+    - cron: "0 21 * * *"
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-north-county-surf
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run only at 5 AM or 2 PM PT (cron) or always (manual)
+        id: gate
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          hour=$(TZ=America/Los_Angeles date +%H)
+          echo "Pacific Time hour is $hour"
+          if [ "$hour" = "05" ] || [ "$hour" = "14" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild surf pages from NOAA and NWS
+        if: steps.gate.outputs.run == 'true'
+        env:
+          SURF_OUT: ${{ github.workspace }}/north-county-surf
+          SURF_BASE_URL: https://jj9900145-a11y.github.io/north-county-surf
+          TZ: America/Los_Angeles
+        run: python3 north-county-surf/generator/build_pages.py
+
+      - name: Commit and push if the snapshot changed
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add north-county-surf/*.html north-county-surf/sitemap.xml north-county-surf/robots.txt
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Refresh North County surf snapshot ($(TZ=America/Los_Angeles date '+%Y-%m-%d %H:%M PT'))"
+          git push
