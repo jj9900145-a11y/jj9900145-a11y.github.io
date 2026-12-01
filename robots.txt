@@ -4,3 +4,4 @@ Sitemap: https://jj9900145-a11y.github.io/sitemap.xml
 Sitemap: https://jj9900145-a11y.github.io/north-county-surf/sitemap.xml
 Sitemap: https://jj9900145-a11y.github.io/plain-books-glossary/sitemap.xml
 Sitemap: https://jj9900145-a11y.github.io/toolspark/sitemap.xml
+Sitemap: https://jj9900145-a11y.github.io/daily-line/sitemap.xml
