@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230284c7'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='15' fill='white'%3ETS%3C/text%3E%3C/svg%3E">
   <title>ToolSpark — Free Online Calculators, Micro-Tools &amp; AI Directory</title>
   <meta name="description" content="Fast, 100% free browser-based calculators, unit/JSON/text/image converters, and a curated directory of free AI tools. No signup, no uploads to servers, instant results.">
@@ -47,9 +48,9 @@
       --border: #dbe3ef;
       --text: #0f172a;
       --muted: #475569;
-      --accent: #0284c7;
+      --accent: #0369a1;
       --accent-2: #4f46e5;
-      --good: #059669;
+      --good: #047857;
       --warn: #d97706;
       --bad: #dc2626;
       --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
@@ -135,6 +136,7 @@
     .swatch-box { height: 84px; border-radius: 12px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-around; font-weight: 700; margin-top: 12px; }
 
     .dir-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .dir-controls label { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
     .dir-controls input { flex: 1 1 240px; }
     .dir-controls select { flex: 0 1 190px; }
     .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
@@ -491,7 +493,7 @@ Clean text, convert case, or encode Base64 in one click.</textarea>
 
       <!-- Image Converter & Compressor -->
       <div class="panel" id="tool-image">
-        <div class="dropzone" id="imgDrop">
+        <div class="dropzone" id="imgDrop" role="button" tabindex="0" aria-label="Drop an image here or press Enter to choose a file">
           <input id="imgFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" style="display:none;">
           <div style="font-weight:700;">Drop an image here or click to choose a file</div>
           <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">Converted locally via HTML5 Canvas. Nothing is uploaded.</div>
@@ -594,7 +596,9 @@ Clean text, convert case, or encode Base64 in one click.</textarea>
       </div>
 
       <div class="dir-controls">
+        <label for="aiSearch">Search AI tools</label>
         <input id="aiSearch" type="search" placeholder="Search AI tools by name, task, or tag (e.g. coding, image, local, audio)...">
+        <label for="aiCat">Category</label>
         <select id="aiCat">
           <option value="all">All Categories</option>
           <option value="Writing & Chat">Writing &amp; Chat</option>
@@ -604,6 +608,7 @@ Clean text, convert case, or encode Base64 in one click.</textarea>
           <option value="Research & Productivity">Research &amp; Productivity</option>
           <option value="Local & Open Source">Local &amp; Open Source</option>
         </select>
+        <label for="aiPrice">Price</label>
         <select id="aiPrice">
           <option value="all">All Free Options</option>
           <option value="100% Free">100% Free / Open Source</option>
@@ -1043,6 +1048,9 @@ Clean text, convert case, or encode Base64 in one click.</textarea>
     }
     $("imgPickBtn").addEventListener("click", (e) => { e.stopPropagation(); $("imgFile").click(); });
     $("imgDrop").addEventListener("click", () => $("imgFile").click());
+    $("imgDrop").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("imgFile").click(); }
+    });
     $("imgDrop").addEventListener("dragover", (e) => { e.preventDefault(); $("imgDrop").classList.add("drag"); });
     $("imgDrop").addEventListener("dragleave", () => $("imgDrop").classList.remove("drag"));
     $("imgDrop").addEventListener("drop", (e) => {
