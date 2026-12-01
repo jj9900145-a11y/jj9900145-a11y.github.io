@@ -30,7 +30,7 @@ jobs:
           sudo apt-get install -y fonts-dejavu-core
           pip install pillow
 
-      - name: Generate wallpapers
+      - name: Generate wallpapers and previews
         run: python3 daily-line/generate_wallpapers.py
 
       - name: Commit and push wallpapers
@@ -38,11 +38,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull --rebase origin main
-          git add daily-line/wallpapers/*.png
+          git add daily-line/wallpapers/*.png daily-line/wallpapers/previews/*.webp daily-line/wallpapers/previews/*.png
           if git diff --staged --quiet; then
             echo "No wallpaper changes."
             exit 0
           fi
-          git commit -m "Add Daily Line wallpaper PNGs"
+          git commit -m "Add Daily Line wallpaper previews"
           git pull --rebase origin main
           git push

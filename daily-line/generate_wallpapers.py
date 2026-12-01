@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 1080x1920 wallpapers for the Daily Line quotes. Run from repo root or kit root."""
+"""Generate 1080x1920 wallpapers and 360x640 gallery previews for Daily Line."""
 import textwrap
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -13,6 +13,8 @@ elif (HERE / "wallpapers").is_dir() or HERE.name == "daily-line":
 else:
     OUT = HERE / "wallpapers"
 OUT.mkdir(parents=True, exist_ok=True)
+PREVIEWS = OUT / "previews"
+PREVIEWS.mkdir(parents=True, exist_ok=True)
 
 FONT_SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
 FONT_SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
@@ -29,6 +31,7 @@ QUOTES = [
     ("09", "I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived.", "Henry David Thoreau"),
     ("10", "Some are born great, some achieve greatness, and some have greatness thrust upon 'em.", "William Shakespeare"),
 ]
+
 
 def make(q, author, dest):
     bg, fg, af = (18, 24, 44), (245, 240, 230), (190, 180, 160)
@@ -59,11 +62,27 @@ def make(q, author, dest):
     d.text(((1080 - w) / 2, y + 48), attr, font=S, fill=af)
     im.save(dest, "PNG", optimize=True)
 
+
+def make_previews(full_png, stem):
+    im = Image.open(full_png)
+    prev = im.resize((360, 640), Image.Resampling.LANCZOS)
+    webp = PREVIEWS / f"{stem}.webp"
+    png = PREVIEWS / f"{stem}.png"
+    prev.save(webp, "WEBP", quality=80, method=6)
+    prev.save(png, "PNG", optimize=True)
+    print("wrote", webp, webp.stat().st_size, "and", png, png.stat().st_size)
+
+
 def main():
     for i, q, a in QUOTES:
         dest = OUT / f"{i}.png"
-        make(q, a, dest)
-        print("wrote", dest, dest.stat().st_size)
+        if not dest.exists():
+            make(q, a, dest)
+            print("wrote", dest, dest.stat().st_size)
+        else:
+            print("keep", dest, dest.stat().st_size)
+        make_previews(dest, i)
+
 
 if __name__ == "__main__":
     main()
