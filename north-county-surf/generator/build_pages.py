@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds one static page per spot from NOAA NDBC buoy 46224 + NWS forecast. Free public-domain data."""
-import json, urllib.request, html, os, datetime
+import json, urllib.request, html, os, datetime, re
 from zoneinfo import ZoneInfo
 
 UA = {"User-Agent": "north-county-surf-pages (jjcreative@mail.grokbot.com)"}
@@ -9,6 +9,8 @@ OUT = os.environ.get("SURF_OUT") or os.path.join(H, "..", "site")
 BASE = os.environ.get("SURF_BASE_URL", "https://jj9900145-a11y.github.io/north-county-surf").rstrip("/")
 os.makedirs(OUT, exist_ok=True)
 PT = ZoneInfo("America/Los_Angeles")
+FAVICON = f"{BASE}/favicon.svg"
+OG_IMAGE = f"{BASE}/og.svg"
 
 def get(u):
     return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read().decode()
@@ -43,20 +45,61 @@ CSS = (
     "footer{margin-top:2rem;font-size:.85rem;color:#5b667f}"
 )
 
-def page(title, body):
+def page_url(filename):
+    if filename in ("index.html", "", None):
+        return BASE + "/"
+    return f"{BASE}/{filename}"
+
+def seo_head(title, description, filename):
+    url = page_url(filename)
+    esc_title = html.escape(title)
+    esc_desc = html.escape(description)
     return (
         f"<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
         f"<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
-        f"<title>{html.escape(title)}</title>"
-        f"<meta name=\"description\" content=\"{html.escape(title)}: latest NOAA buoy reading and NWS forecast.\">"
-        f"<style>{CSS}</style></head><body>"
-        f"<nav><a href=\"index.html\">All spots</a> · <a href=\"privacy.html\">Privacy</a></nav>"
-        f"<div class=\"ad\"><!-- AD SLOT: paste AdSense code here after approval --></div>"
-        f"{body}"
-        f"<footer>Data: NOAA NDBC buoy 46224 and the National Weather Service (public domain). "
-        f"Not a safety service: always check lifeguard flags and posted warnings. "
-        f"Contact: jjcreative@mail.grokbot.com</footer></body></html>"
+        f"<title>{esc_title}</title>"
+        f"<meta name=\"description\" content=\"{esc_desc}\">"
+        f"<link rel=\"canonical\" href=\"{url}\">"
+        f"<link rel=\"icon\" href=\"{FAVICON}\" type=\"image/svg+xml\">"
+        f"<meta property=\"og:type\" content=\"website\">"
+        f"<meta property=\"og:title\" content=\"{esc_title}\">"
+        f"<meta property=\"og:description\" content=\"{esc_desc}\">"
+        f"<meta property=\"og:url\" content=\"{url}\">"
+        f"<meta property=\"og:image\" content=\"{OG_IMAGE}\">"
+        f"<meta name=\"twitter:card\" content=\"summary_large_image\">"
+        f"<meta name=\"twitter:title\" content=\"{esc_title}\">"
+        f"<meta name=\"twitter:description\" content=\"{esc_desc}\">"
+        f"<meta name=\"twitter:image\" content=\"{OG_IMAGE}\">"
+        f"<style>{CSS}</style></head>"
     )
+
+def page(title, body, filename, description=None):
+    desc = description or f"{title}: latest NOAA buoy reading and NWS forecast."
+    return (
+        seo_head(title, desc, filename)
+        + "<body>"
+        + "<nav><a href=\"index.html\">All spots</a> · <a href=\"privacy.html\">Privacy</a></nav>"
+        + "<div class=\"ad\"><!-- AD SLOT: paste AdSense code here after approval --></div>"
+        + f"<main>{body}</main>"
+        + "<footer>Data: NOAA NDBC buoy 46224 and the National Weather Service (public domain). "
+        + "Not a safety service: always check lifeguard flags and posted warnings. "
+        + "Contact: jjcreative@mail.grokbot.com</footer></body></html>"
+    )
+
+def ensure_static_seo(path, title, description, filename):
+    """Keep hand-maintained pages (privacy) but refresh canonical / OG / Twitter / favicon on each build."""
+    if not os.path.exists(path):
+        return
+    text = open(path).read()
+    # Replace the existing <head> opening through </style> or </head> start of body-safe section
+    head = seo_head(title, description, filename)
+    # If the file already has a head, swap from doctype/head through </head>
+    new, n = re.subn(r"(?is)^.*?</head>", head, text, count=1)
+    if n:
+        open(path, "w").write(new)
+    else:
+        # unexpected shape; leave body alone
+        pass
 
 spots = json.load(open(os.path.join(H, "spots.json")))
 b = buoy()
@@ -80,7 +123,9 @@ for s in spots:
         f"<h2>Spot guide</h2><p>{html.escape(s['guide'])}</p>"
     )
     slug_file = s["slug"] + ".html"
-    open(os.path.join(OUT, slug_file), "w").write(page(s["name"] + " surf report", body))
+    open(os.path.join(OUT, slug_file), "w").write(
+        page(s["name"] + " surf report", body, slug_file)
+    )
     links.append(f"<li><a href=\"{slug_file}\">{html.escape(s['name'])}</a></li>")
     written.append(slug_file)
 
@@ -88,15 +133,23 @@ open(os.path.join(OUT, "index.html"), "w").write(
     page(
         "North County surf and weather by spot",
         f"<h1>North County surf and weather</h1><p>Updated {built}.</p><ul>{''.join(links)}</ul>",
+        "index.html",
     )
 )
 
-# privacy.html is hand-maintained (contact email only; no mailing address). Do not overwrite it.
-if os.path.exists(os.path.join(OUT, "privacy.html")):
+# privacy.html is hand-maintained (contact email only; no mailing address). Do not overwrite the body.
+privacy_path = os.path.join(OUT, "privacy.html")
+if os.path.exists(privacy_path):
+    ensure_static_seo(
+        privacy_path,
+        "Privacy policy",
+        "Privacy policy for the North County surf and weather pages.",
+        "privacy.html",
+    )
     written.append("privacy.html")
 
 # sitemap (and a matching robots.txt) so the listing does not 404
-locs = [f"  <url><loc>{BASE}/{name}</loc></url>" for name in written]
+locs = [f"  <url><loc>{page_url(name)}</loc></url>" for name in written]
 open(os.path.join(OUT, "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
