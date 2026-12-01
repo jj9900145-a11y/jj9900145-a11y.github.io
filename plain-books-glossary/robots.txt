@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jj9900145-a11y.github.io/plain-books-glossary/sitemap.xml
